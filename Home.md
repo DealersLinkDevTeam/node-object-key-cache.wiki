@@ -4,7 +4,7 @@
 
 Object Key Cache provides the ability to use JavaScript Objects as keys values when committing to cache.
 
-During connection to Redis, it defaults to fail-back to the memory cache when when connecting to Redis fails.
+While connecting to Redis, it defaults to fail-back to the memory cache when connecting to Redis fails.
 
 Object Keys that are passed into the associated "O"-functions (e.g. oget, oset, etc.) are JSON stringified and then SHA256 hashed in an attempt to preserve the uniqueness of the key. *Note:* No additional mitigation of potential collision of key spaces with SHA256 is being performed. With one billion messages there is approximately a 1 in 4.3 x 10<sup>60</sup> chance with SHA256 that two separate strings will generate an identical hash. The probability is negligible for most use cases; however, if very, very large numbers of keys are likely to be stored then consideration should be given to name-spacing or segregating data by how it will be used within the cache to avoid any potential for collisions.
 
